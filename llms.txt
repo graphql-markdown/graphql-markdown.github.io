@@ -6,7 +6,7 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 
 ## Table of Contents
 
-- [Introduction](https://graphql-markdown.dev/docs/intro): Generate human-friendly Markdown and MDX documentation from GraphQL schemas for Docusaurus and supported formatter-based documentation ecosystems.
+- [Introduction](https://graphql-markdown.dev/docs/intro): Generate a standalone GraphQL API reference site (multi-page or single-page, with Nuxt) or Markdown and MDX documentation for Docusaurus, Hugo, MkD...
 - [Getting started](https://graphql-markdown.dev/docs/get-started): Create a GraphQL API documentation site with the create-graphql-markdown-docs scaffolder (Nuxt or Docusaurus), or add GraphQL-Markdown to an existi...
 - [Try it](https://graphql-markdown.dev/docs/try-it): Browse live demos and try GraphQL-Markdown instantly with our demo repositories for Docusaurus, Astro, Next.js, Nuxt, Docus, Vocs, HonKit, Hugo, Mk...
 - [How it works](https://graphql-markdown.dev/docs/how-it-works): Understand how GraphQL-Markdown transforms your GraphQL schema into comprehensive Markdown documentation through parsing, rendering, and output.
@@ -17,7 +17,7 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [Documentation categories](https://graphql-markdown.dev/docs/guides/group-by-directive): Organize GraphQL documentation into categories using directives. Group queries, mutations, and types for better navigation.
 - [Markdown copies](https://graphql-markdown.dev/docs/guides/markdown-copies): Publish a plain Markdown copy of every generated GraphQL page at `<page-url>.md`, for readers who want the source and for LLM agents, with a second...
 - [Namespaced operations](https://graphql-markdown.dev/docs/guides/namespaced-operations): Documents namespaced GraphQL operations for nested query, mutation, and subscription fields.
-- [Nuxt theme](https://graphql-markdown.dev/docs/guides/nuxt): Scaffold or extend a Nuxt-based GraphQL API reference site with the @graphql-markdown/nuxt-theme layer and its create-graphql-markdown-docs CLI.
+- [Nuxt theme](https://graphql-markdown.dev/docs/guides/nuxt): Build a standalone GraphQL API reference site with the @graphql-markdown/nuxt-theme layer — one page per type, or a single-page, three-column refer...
 - [Integration with frameworks](https://graphql-markdown.dev/docs/guides/other-frameworks): Integrate GraphQL-Markdown with popular documentation frameworks using formatter presets or create custom formatters.
 - [Schema loading](https://graphql-markdown.dev/docs/guides/schema-loading): Load GraphQL schemas from files, URLs, or introspection endpoints. Configure custom loaders for different schema sources.
 - [Upgrade to 1.44](https://graphql-markdown.dev/docs/guides/upgrade-1-44): Upgrade GraphQL-Markdown to 1.44. Replace the removed mdxParser and customDirective settings, and fix settings that are now rejected.

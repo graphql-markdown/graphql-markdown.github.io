@@ -7,7 +7,10 @@ Complete offline export of the core docs, API reference, and worked examples pub
 ## Introduction
 
 
-GraphQL-Markdown generates Markdown and MDX documentation from a GraphQL schema. You can scaffold a complete Nuxt or Docusaurus site in one command. You can also add the official Docusaurus integration to an existing site. For other ecosystems such as Hugo, MkDocs, DocFX, and mdBook, use the CLI with formatter presets.
+GraphQL-Markdown turns a GraphQL schema into API documentation in two ways:
+
+- **A standalone API reference site.** Scaffold a complete site in one command with the [Nuxt theme](/docs/guides/nuxt). It shows one page per type, or the whole API as a [single three-column page](/docs/guides/nuxt#single-page-reference). You can also scaffold a Docusaurus site.
+- **Markdown and MDX for your docs framework.** Add the official Docusaurus integration to an existing site, or use the CLI with formatter presets for Hugo, MkDocs, DocFX, mdBook, and other ecosystems.
 
 ## Why GraphQL Markdown?
 
@@ -20,6 +23,7 @@ Managing API documentation can be time-consuming and prone to becoming outdated.
 
 ## Features
 
+- Standalone API reference site with the Nuxt theme, multi-page or single-page
 - Easy set up and customizable output
 - Full cross-linking between types with visual relationship hierarchy
 - MDX output fully customizable using your own components
@@ -1409,7 +1413,11 @@ coursesByDepartment(
 ## Nuxt theme
 
 
-`@graphql-markdown/nuxt-theme` is a [Nuxt layer](https://nuxt.com/docs/guide/going-further/layers) that turns a GraphQL schema into a full API reference site. It provides a two-column layout (prose on the left, schema definitions and examples on the right), navigation, search, and generation.
+`@graphql-markdown/nuxt-theme` is a [Nuxt layer](https://nuxt.com/docs/guide/going-further/layers) that turns a GraphQL schema into a complete, standalone API reference site. You don't need an existing documentation framework.
+
+The layer generates the pages and provides navigation, search, and a two-pane layout: descriptions on the left, schema definitions and examples on the right. It shows your API as one page per type, or as a [single scrollable page](#single-page-reference).
+
+See it live in the [Nuxt demo](https://graphql-markdown.dev/demo-nuxt/api-reference/), a single-page reference built with this layer. On top of the layer, the demo adds its own branding, example variables and responses, and a deprecation callout.
 
 Extend it from your own Nuxt project instead of building on the CLI's raw Markdown output. This is the recommended path for a [Nuxt](https://nuxt.com) stack; see [Integration with frameworks](/docs/guides/other-frameworks) for the others.
 
@@ -1497,6 +1505,41 @@ export const generate = createGenerateDocs({
   loaders: { UrlLoader: "@graphql-tools/url-loader" },
 });
 ```
+
+## Single-page reference
+
+To show the whole API on one scrollable page, set `printTypeOptions.hierarchy` to `"flat"`:
+
+```ts
+// generate-docs.ts
+import { createGenerateDocs } from "@graphql-markdown/nuxt-theme/generate";
+
+export const generate = createGenerateDocs({
+  schema: "./schema/your-schema.graphql",
+  printTypeOptions: { hierarchy: "flat" },
+});
+```
+
+The page is served at the base route, for example `/api-reference`, and has three columns:
+
+- **Sidebar**: links to each entry, grouped into Queries, Mutations, Subscriptions, Types, and Directives. Empty groups are hidden.
+- **Description**: the entry's description, arguments, and fields.
+- **Code**: the entry's SDL definition, with a copy button.
+
+The code column shows more tabs when your generated pages have the matching sections:
+
+- **Example**, when you configure [examples](/docs/guides/examples).
+- **Variables** and **Response**, when an operation has an `Example Variables` or `Example Response` section, for example one added by a [decorator](/docs/customize/decorators).
+
+You don't need another setting or route. The layer detects the flat hierarchy from the generated files and replaces the one-page-per-type view. Old per-type links, such as `/api-reference/user`, redirect to that entry on the single page.
+
+To go back to one page per type, use the `"api"` or `"entity"` [hierarchy](/docs/reference/settings#printtypeoptions).
+
+:::tip
+
+The single page renders and syntax-highlights every definition and example at once, so it works best for small and medium schemas. For a schema with hundreds of types, use one page per type.
+
+:::
 
 ## Customizing
 
@@ -3248,7 +3291,7 @@ Use these options to toggle the type of information rendered on pages:
 - `hierarchy`: option for type folder structure:
   - `api`: folder structure by operations (`Operations` group) and types `Types` group based on GraphQL entity types.
   - `entity`: folder structure by GraphQL entity types (eg. queries, mutations, scalars, objects...).
-  - `flat`: no folder structure (override [`groupByDirective`](#groupbydirective)). Filenames are prefixed with the entity kind to keep them unique, e.g. `objects-user.mdx` and `queries-user.mdx` (since 1.38.0).
+  - `flat`: no folder structure (override [`groupByDirective`](#groupbydirective)). Filenames are prefixed with the entity kind to keep them unique, e.g. `objects-user.mdx` and `queries-user.mdx` (since 1.38.0). With the [Nuxt theme](/docs/guides/nuxt#single-page-reference), `flat` renders the whole API as a single-page reference.
   - _Namespaced operations are supported by default and generated as nested operation paths (See [Namespaced Operations](/docs/guides/namespaced-operations))._
 - `parentTypePrefix`: prefix field names with the parent type name.
 - `typeBadges`: add field type attributes badges.
@@ -6421,7 +6464,7 @@ Features:
 new CancellableEventEmitter(options?): CancellableEventEmitter;
 ```
 
-Defined in: node\_modules/.bun/@types+node@26.6.6/node\_modules/@types/node/events.d.ts:54
+Defined in: node\_modules/.bun/@types+node@26.6.11/node\_modules/@types/node/events.d.ts:54
 
 ###### Parameters
 
