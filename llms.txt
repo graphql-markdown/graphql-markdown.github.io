@@ -88,6 +88,7 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [starlight](https://graphql-markdown.dev/api/formatters/starlight): Astro Starlight formatter for GraphQL documentation output.
 - [version](https://graphql-markdown.dev/api/formatters/version): Helpers for gating formatter output on the target framework version.
 - [vocs](https://graphql-markdown.dev/api/formatters/vocs): Vocs formatter for GraphQL documentation output.
+- [yard](https://graphql-markdown.dev/api/formatters/yard): YARD formatter for GraphQL documentation output.
 - [zola](https://graphql-markdown.dev/api/formatters/zola): Zola formatter for GraphQL documentation output.
 - [formatter](https://graphql-markdown.dev/api/graphql/formatter): Internal library of helpers for formatting GraphQL values.
 - [group](https://graphql-markdown.dev/api/graphql/group): Library supporting `groupByDirective` for grouping GraphQL schema entities.
