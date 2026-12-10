@@ -7,33 +7,50 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 ## Table of Contents
 
 - [Introduction](https://graphql-markdown.dev/docs/intro): Generate a standalone GraphQL API reference site (multi-page or single-page, with Nuxt) or Markdown and MDX documentation for Docusaurus, Hugo, MkD...
-- [Getting started](https://graphql-markdown.dev/docs/get-started): Create a GraphQL API documentation site with the create-graphql-markdown-docs scaffolder (Nuxt or Docusaurus), or add GraphQL-Markdown to an existi...
+- [Document your first GraphQL API](https://graphql-markdown.dev/docs/tutorial): Follow one path from an empty folder to a running GraphQL API reference site. Scaffold a Nuxt site, group types with a directive, and add examples.
+- [Install](https://graphql-markdown.dev/docs/get-started): Create a GraphQL API documentation site with the create-graphql-markdown-docs scaffolder (Nuxt or Docusaurus), or add GraphQL-Markdown to an existi...
 - [Try it](https://graphql-markdown.dev/docs/try-it): Browse live demos and try GraphQL-Markdown instantly with our demo repositories for Astro, DocFX, Docsify, Docusaurus, HonKit, Hugo, mdBook, MkDocs...
-- [How it works](https://graphql-markdown.dev/docs/how-it-works): Understand how GraphQL-Markdown transforms your GraphQL schema into comprehensive Markdown documentation through parsing, rendering, and output.
+- [How it works](https://graphql-markdown.dev/docs/explanation/how-it-works): Understand how GraphQL-Markdown transforms your GraphQL schema into comprehensive Markdown documentation through parsing, rendering, and output.
+- [Links and URLs](https://graphql-markdown.dev/docs/explanation/links-and-urls): Understand how GraphQL-Markdown builds the links between generated pages, and how baseURL, linkRoot and your framework decide the final URLs.
 - [Additional schemas](https://graphql-markdown.dev/docs/guides/additional-schema): Configure multiple GraphQL schemas in a single project. Set up separate documentation instances for different APIs.
 - [Custom root types](https://graphql-markdown.dev/docs/guides/custom-root-types): Configure custom root types for Query, Mutation, and Subscription operations in your GraphQL schema documentation.
 - [Docusaurus recipes](https://graphql-markdown.dev/docs/guides/docusaurus): Docusaurus-only recipes for GraphQL-Markdown — custom homepage sidebar placement, styling deprecated sections, regenerating docs, extending hooks, ...
 - [Examples](https://graphql-markdown.dev/docs/guides/examples): Add usage examples to your GraphQL type documentation using the @example directive. Show real-world usage patterns.
 - [Documentation categories](https://graphql-markdown.dev/docs/guides/group-by-directive): Organize GraphQL documentation into categories using directives. Group queries, mutations, and types for better navigation.
 - [Markdown copies](https://graphql-markdown.dev/docs/guides/markdown-copies): Publish a plain Markdown copy of every generated GraphQL page at `<page-url>.md`, for readers who want the source and for LLM agents, with a second...
+- [Migrate from another GraphQL docs generator](https://graphql-markdown.dev/docs/guides/migrate): Migrate from SpectaQL or Magidoc to GraphQL-Markdown with one command that reads your current configuration.
 - [Namespaced operations](https://graphql-markdown.dev/docs/guides/namespaced-operations): Documents namespaced GraphQL operations for nested query, mutation, and subscription fields.
 - [Nuxt theme](https://graphql-markdown.dev/docs/guides/nuxt): Build a standalone GraphQL API reference site with the @graphql-markdown/nuxt-theme layer — one page per type, or a single-page, three-column refer...
 - [Integration with frameworks](https://graphql-markdown.dev/docs/guides/other-frameworks): Integrate GraphQL-Markdown with popular documentation frameworks using formatter presets or create custom formatters.
 - [Schema loading](https://graphql-markdown.dev/docs/guides/schema-loading): Load GraphQL schemas from files, URLs, or introspection endpoints. Configure custom loaders for different schema sources.
 - [Upgrade to 1.44](https://graphql-markdown.dev/docs/guides/upgrade-1-44): Upgrade GraphQL-Markdown to 1.44. Replace the removed mdxParser and customDirective settings, and fix settings that are now rejected.
-- [Custom formatter](https://graphql-markdown.dev/docs/customize/custom-formatter): Write a custom MDX formatter module for any documentation framework, or extend a formatter preset. Covers the module contract, the formatMDXDetails...
+- [Upgrade to 1.46](https://graphql-markdown.dev/docs/guides/upgrade-1-46): Upgrade GraphQL-Markdown to 1.46. Regenerate with --force after settings changes, update CI caches for the new tmpDir default, and replace removed ...
+- [Watch mode](https://graphql-markdown.dev/docs/guides/watch-mode): Regenerate the GraphQL documentation when the schema changes, with --watch. Local files, remote polling, automatic restarts and how to run it next ...
 - [Decorators](https://graphql-markdown.dev/docs/customize/decorators): Select any node in your schema with a predicate and render a custom section, badge, or description text for it.
 - [Hooks recipes](https://graphql-markdown.dev/docs/customize/hooks): Customize GraphQL-Markdown with lifecycle hooks. Examples for modifying output, adding custom processing, and integrating with build pipelines.
 - [Output adapter](https://graphql-markdown.dev/docs/customize/output-adapter): Send generated GraphQL documentation somewhere other than the local filesystem. Write a custom output adapter for an object store, a CMS, or an in-...
 - [Configuration](https://graphql-markdown.dev/docs/reference/configuration): Learn how to configure GraphQL-Markdown using GraphQL Config, Docusaurus plugin options, or CLI arguments. Supports multiple frameworks.
+- [Decorators](https://graphql-markdown.dev/docs/reference/decorators): Reference for GraphQL-Markdown decorators. The semantics of the predicate, resolve, render and position options, and the helper functions that ship...
+- [Custom formatter](https://graphql-markdown.dev/docs/reference/formatter): Write a custom MDX formatter module for any documentation framework, or extend a formatter preset. Covers the module contract, the formatMDXDetails...
+- [Hooks](https://graphql-markdown.dev/docs/reference/hooks): Reference for the GraphQL-Markdown lifecycle hooks. The list of generation and printer hooks, the order they are called in, and the page transform ...
 - [JSR](https://graphql-markdown.dev/docs/reference/jsr): Install the GraphQL-Markdown libraries from JSR for Deno, Node.js and Bun, and use them from your own code.
+- [Output adapter](https://graphql-markdown.dev/docs/reference/output-adapter): Reference for the GraphQL-Markdown output adapter contract. The methods an adapter implements, when each one is called, how paths map to keys, and ...
 - [Settings](https://graphql-markdown.dev/docs/reference/settings): Complete reference of all GraphQL-Markdown settings, CLI flags, and configuration options with default values and examples.
 - [Telemetry](https://graphql-markdown.dev/docs/reference/telemetry): What anonymous usage data GraphQL-Markdown collects, how custom values are masked, and how to opt out.
 - [Troubleshooting](https://graphql-markdown.dev/docs/troubleshooting): Solutions for common GraphQL-Markdown issues including duplicate graphql modules, missing type definitions, and configuration problems.
 - [introspection](https://graphql-markdown.dev/api/graphql/introspection): Library for introspecting a GraphQL schema.
 - [cli](https://graphql-markdown.dev/api/cli): This module provides the CLI functionality for generating documentation from GraphQL schemas.
+- [commander](https://graphql-markdown.dev/api/cli/commander): Single entry point to commander for this package.
+- [config-command](https://graphql-markdown.dev/api/cli/config-command): The `gqlmd config` command.
+- [config-format](https://graphql-markdown.dev/api/cli/config-format): Formatting and secret masking of the resolved configuration.
 - [main](https://graphql-markdown.dev/api/cli/main): Entry point for the GraphQL Markdown CLI.
-- [telemetry-command](https://graphql-markdown.dev/api/cli/telemetry-command): `telemetry <enable|disable|status>` command.
+- [override-options](https://graphql-markdown.dev/api/cli/override-options): Override flags shared by `graphql-to-doc` and `gqlmd config show`.
+- [print-config](https://graphql-markdown.dev/api/cli/print-config): Printing of the resolved configuration, shared by `graphql-to-doc --print-config`
+- [program](https://graphql-markdown.dev/api/cli/program): Builds and runs the `gqlmd` command-line program.
+- [supervisor](https://graphql-markdown.dev/api/cli/supervisor): Thin parent process for `--watch`.
+- [telemetry-command](https://graphql-markdown.dev/api/cli/telemetry-command): `telemetry` command, with its `enable`, `disable` and `status` subcommands.
+- [watch-flags](https://graphql-markdown.dev/api/cli/watch-flags): Parsing and validation of the `--watch*` flags.
+- [watch](https://graphql-markdown.dev/api/cli/watch): Watch mode of the GraphQL Markdown CLI.
 - [config](https://graphql-markdown.dev/api/core/config): Configuration management for GraphQL Markdown.
 - [homepage](https://graphql-markdown.dev/api/core/const/homepage): ```ts
 - [patterns](https://graphql-markdown.dev/api/core/const/patterns): Regular expressions and string patterns used throughout the core package.
@@ -65,10 +82,20 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [optional-dependencies](https://graphql-markdown.dev/api/core/optional-dependencies): ```ts
 - [builder](https://graphql-markdown.dev/api/core/options/builder): Option builder for handling CLI/config/default option precedence.
 - [printer](https://graphql-markdown.dev/api/core/printer): Printer loader helpers for bootstrapping GraphQL-Markdown renderers.
-- [renderer](https://graphql-markdown.dev/api/core/renderer): Defined in: [packages/core/src/renderer.ts:240](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/core/src/renderer.ts#L240)
+- [renderer](https://graphql-markdown.dev/api/core/renderer): Defined in: [packages/core/src/renderer.ts:330](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/core/src/renderer.ts#L330)
 - [rendererHelpers](https://graphql-markdown.dev/api/core/rendererHelpers): Defined in: [packages/core/src/rendererHelpers.ts:38](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/core/src/rendererHelp...
 - [telemetry](https://graphql-markdown.dev/api/core/telemetry): Anonymous usage telemetry hook for `buildConfig`.
 - [version](https://graphql-markdown.dev/api/core/version): ```ts
+- [file-watcher](https://graphql-markdown.dev/api/core/watch/file-watcher): Non-recursive file system watcher built on `node:fs`.
+- [fingerprint](https://graphql-markdown.dev/api/core/watch/fingerprint): Fingerprint of the configuration values that affect generated output.
+- [inputs](https://graphql-markdown.dev/api/core/watch/inputs): Classification of the inputs a watch session depends on.
+- [mask](https://graphql-markdown.dev/api/core/watch/mask): Masking of credentials in schema pointers, for logs.
+- [poll-messages](https://graphql-markdown.dev/api/core/watch/poll-messages): Messages shown when polling a remote schema fails.
+- [poller-registry](https://graphql-markdown.dev/api/core/watch/poller-registry): Shares one poller between sessions that watch the same remote schema.
+- [poller](https://graphql-markdown.dev/api/core/watch/poller): Interval poller for schema pointers that cannot be watched on disk.
+- [scheduler](https://graphql-markdown.dev/api/core/watch/scheduler): Debounced, serialised run scheduler.
+- [schema-hash](https://graphql-markdown.dev/api/core/watch/schema-hash): Schema hash used to decide whether a watch run has anything to regenerate.
+- [session](https://graphql-markdown.dev/api/core/watch/session): Watch session: regenerates the documentation when the schema, or the
 - [@graphql-markdown/diff](https://graphql-markdown.dev/api/diff): Schema comparison module for GraphQL Markdown.
 - [index](https://graphql-markdown.dev/api/docusaurus): Docusaurus integration for running GraphQL-Markdown and wiring CLI commands.
 - [category](https://graphql-markdown.dev/api/docusaurus/mdx/category): ```ts
@@ -106,7 +133,7 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [badge](https://graphql-markdown.dev/api/printer-legacy/badge): Module for handling GraphQL type badges in MDX documentation.
 - [code](https://graphql-markdown.dev/api/printer-legacy/code): Provides utility functions for generating code representations of GraphQL types
 - [common](https://graphql-markdown.dev/api/printer-legacy/common): Common printer utility functions for handling descriptions, directives, and warnings.
-- [options](https://graphql-markdown.dev/api/printer-legacy/const/options): Defined in: [printer-legacy/src/const/options.ts:31](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/printer-legacy/src/con...
+- [options](https://graphql-markdown.dev/api/printer-legacy/const/options): Defined in: [printer-legacy/src/const/options.ts:38](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/printer-legacy/src/con...
 - [strings](https://graphql-markdown.dev/api/printer-legacy/const/strings): String constants and helpers shared by the legacy printer when composing
 - [decorator](https://graphql-markdown.dev/api/printer-legacy/decorator): Module providing predicate-driven decorators for type pages.
 - [events](https://graphql-markdown.dev/api/printer-legacy/events): Print type event classes.
@@ -139,8 +166,9 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [sanitize](https://graphql-markdown.dev/api/telemetry/sanitize): Defined in: [sanitize.ts:26](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/telemetry/src/sanitize.ts#L26)
 - [schema](https://graphql-markdown.dev/api/telemetry/schema): ```ts
 - [state](https://graphql-markdown.dev/api/telemetry/state): Defined in: [state.ts:14](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/telemetry/src/state.ts#L14)
-- [track](https://graphql-markdown.dev/api/telemetry/track): Defined in: [track.ts:11](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/telemetry/src/track.ts#L11)
+- [track](https://graphql-markdown.dev/api/telemetry/track): Defined in: [track.ts:16](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/telemetry/src/track.ts#L16)
 - [array](https://graphql-markdown.dev/api/utils/array): Internal library of helpers for manipulating array and list.
+- [cache-dir](https://graphql-markdown.dev/api/utils/cache-dir): ```ts
 - [events](https://graphql-markdown.dev/api/utils/events): Base event class and utilities for GraphQL-Markdown events.
 - [frontmatter](https://graphql-markdown.dev/api/utils/frontmatter): Routines for serializing data structures into Markdown frontmatter blocks.
 - [fs](https://graphql-markdown.dev/api/utils/fs): Library of helper functions for handling files and folders.
@@ -150,5 +178,6 @@ This index exposes the documentation set that powers graphql-markdown.dev so LLM
 - [object](https://graphql-markdown.dev/api/utils/object): Internal library of helpers for manipulating objects.
 - [optional-dependencies](https://graphql-markdown.dev/api/utils/optional-dependencies): ```ts
 - [prettier](https://graphql-markdown.dev/api/utils/prettier): Internal library for prettifying files using `prettier`.
+- [staging-adapter](https://graphql-markdown.dev/api/utils/staging-adapter): Output adapter that stages writes in memory before they reach the real target.
 - [string](https://graphql-markdown.dev/api/utils/string): Library of helpers for formatting strings.
 - [url](https://graphql-markdown.dev/api/utils/url): Alias `path.posix` to normalize URL handling on Windows.
